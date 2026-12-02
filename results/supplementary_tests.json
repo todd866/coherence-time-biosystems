@@ -1,0 +1,70 @@
+{
+  "test2_epsilon_scaling": {
+    "M": 4,
+    "points": [
+      { "epsilon": 0.8, "tau_median_km": 11.1300000000, "n_hit": 26, "n_trials": 30, "hit_fraction": 0.8666666667 },
+      { "epsilon": 1, "tau_median_km": 10.7400000000, "n_hit": 28, "n_trials": 30, "hit_fraction": 0.9333333333 },
+      { "epsilon": 1.3, "tau_median_km": 9.7950000000, "n_hit": 29, "n_trials": 30, "hit_fraction": 0.9666666667 },
+      { "epsilon": 1.6, "tau_median_km": 9.5550000000, "n_hit": 30, "n_trials": 30, "hit_fraction": 1.0000000000 },
+      { "epsilon": 2, "tau_median_km": 9.1100000000, "n_hit": 30, "n_trials": 30, "hit_fraction": 1.0000000000 }
+    ],
+    "log_tau_vs_log_inv_eps_slope": 0.2258632371,
+    "implied_alpha": 0.0752877457,
+    "r2": 0.9785004802,
+    "n": 5
+  },
+  "test3_participation_ratio_vs_alpha": {
+    "by_M": [
+      { "M": 3, "d_eff_pr_mean": 1.4973887446, "alpha_pr": 0.7486943723 },
+      { "M": 4, "d_eff_pr_mean": 1.7179721350, "alpha_pr": 0.5726573783 },
+      { "M": 5, "d_eff_pr_mean": 2.5047349810, "alpha_pr": 0.6261837452 },
+      { "M": 6, "d_eff_pr_mean": 1.8454794633, "alpha_pr": 0.3690958927 },
+      { "M": 7, "d_eff_pr_mean": 3.2322147732, "alpha_pr": 0.5387024622 },
+      { "M": 8, "d_eff_pr_mean": 2.8828253533, "alpha_pr": 0.4118321933 }
+    ],
+    "alpha_pr_mean": 0.5445276740,
+    "alpha_fit_surrogate": 0.9375569035,
+    "alpha_fit_surrogate_r2": 0.2641611843,
+    "alpha_fit_theory_consistent": null,
+    "alpha_fit_theory_consistent_r2": null,
+    "ratio_surrogate_over_pr": 1.7217800825,
+    "ratio_theory_over_pr": null,
+    "published_claim": "agreement within 15% across moderate-coherence regime"
+  },
+  "test4_von_mises_closure": {
+    "bins": [
+      { "bin": 0, "r_lo": 0.5142337422, "r_hi": 0.9521391932, "r_mean": 0.9132554880, "n_timepoints": 4500, "kappa_expected": 6.0582729585, "kappa_mle": 6.0582729585, "ratio": 1.0000000000 },
+      { "bin": 1, "r_lo": 0.9521391932, "r_hi": 0.9729002594, "r_mean": 0.9636760868, "n_timepoints": 4500, "kappa_expected": 14.0301003250, "kappa_mle": 14.0301003250, "ratio": 1.0000000000 },
+      { "bin": 2, "r_lo": 0.9729002594, "r_hi": 0.9864789915, "r_mean": 0.9802824383, "n_timepoints": 4500, "kappa_expected": 25.6158930629, "kappa_mle": 25.6158930629, "ratio": 1.0000000000 },
+      { "bin": 3, "r_lo": 0.9864789915, "r_hi": 0.9989584825, "r_mean": 0.9909195323, "n_timepoints": 4500, "kappa_expected": 50.0000000000, "kappa_mle": 50.0000000000, "ratio": 1.0000000000 }
+    ],
+    "ratio_mean": 1.0000000000,
+    "ratio_std": 0.0000000000,
+    "published_ratio_mean": 1.06,
+    "published_ratio_std": 0.12
+  },
+  "sensitivity_r_intra_vs_M": {
+    "by_M": [
+      { "M": 3, "module_size_floor": 33, "r_intra_mean": 0.5726244123, "r_inter_mean": 0.6022004358 },
+      { "M": 4, "module_size_floor": 25, "r_intra_mean": 0.6473389946, "r_inter_mean": 0.7555244768 },
+      { "M": 5, "module_size_floor": 20, "r_intra_mean": 0.6651414377, "r_inter_mean": 0.7354101362 },
+      { "M": 6, "module_size_floor": 16, "r_intra_mean": 0.6485208527, "r_inter_mean": 0.6484853255 },
+      { "M": 7, "module_size_floor": 14, "r_intra_mean": 0.6899801059, "r_inter_mean": 0.6839005866 },
+      { "M": 8, "module_size_floor": 12, "r_intra_mean": 0.7021594797, "r_inter_mean": 0.7039324469 },
+      { "M": 9, "module_size_floor": 11, "r_intra_mean": 0.6993687779, "r_inter_mean": 0.7079113406 },
+      { "M": 10, "module_size_floor": 10, "r_intra_mean": 0.6586579161, "r_inter_mean": 0.6292556349 }
+    ],
+    "r_intra_min": 0.5726244123,
+    "r_intra_max": 0.7021594797,
+    "published_range": [0.66, 0.74]
+  },
+  "sensitivity_dwell_time": {
+    "sweeps": [
+      { "dwell_ms": 15, "M": [3, 4, 5, 6, 7], "tau_median_km": [18.7300000000, 23.4700000000, 26.0500000000, 29.8800000000, 40.7500000000], "hit_fraction": [0.9500000000, 0.8000000000, 0.7500000000, 0.6000000000, 0.6500000000] },
+      { "dwell_ms": 30, "M": [3, 4, 5, 6, 7], "tau_median_km": [18.7300000000, 23.4700000000, 26.0500000000, 32.0450000000, 40.7500000000], "hit_fraction": [0.9500000000, 0.8000000000, 0.7500000000, 0.6000000000, 0.6500000000] },
+      { "dwell_ms": 60, "M": [3, 4, 5, 6, 7], "tau_median_km": [18.7300000000, 23.4700000000, 26.1300000000, 32.0450000000, 40.7500000000], "hit_fraction": [0.9500000000, 0.8000000000, 0.7500000000, 0.6000000000, 0.6500000000] }
+    ],
+    "max_rel_change_vs_30ms_on_finite_km": 0.0675612420,
+    "published_claim": "< 5% change in median tau_coh across M"
+  }
+}

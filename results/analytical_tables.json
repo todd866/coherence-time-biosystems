@@ -1,0 +1,158 @@
+{
+  "table1_sensitivity": [
+    {
+      "row": "Base case",
+      "M": 8,
+      "r": 0.75,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 2.3693011773,
+      "p1_exact": 0.7230775072,
+      "tau_coh_exact_ms": 38.8708179485,
+      "p1_small_eps": 0.8969004634,
+      "tau_coh_small_eps_ms": 13.5264128217,
+      "published_tau_coh_ms": 39,
+      "diff_ms": -0.1291820515
+    },
+    {
+      "row": "Lower M",
+      "M": 6,
+      "r": 0.75,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 2.3693011773,
+      "p1_exact": 0.7230775072,
+      "tau_coh_exact_ms": 24.6878046617,
+      "p1_small_eps": 0.8969004634,
+      "tau_coh_small_eps_ms": 11.6151436568,
+      "published_tau_coh_ms": 25,
+      "diff_ms": -0.3121953383
+    },
+    {
+      "row": "Higher M",
+      "M": 10,
+      "r": 0.75,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 2.3693011773,
+      "p1_exact": 0.7230775072,
+      "tau_coh_exact_ms": 61.2018974020,
+      "p1_small_eps": 0.8969004634,
+      "tau_coh_small_eps_ms": 15.7521808795,
+      "published_tau_coh_ms": 61,
+      "diff_ms": 0.2018974020
+    },
+    {
+      "row": "Lower r",
+      "M": 8,
+      "r": 0.65,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 1.7394457129,
+      "p1_exact": 0.6331182495,
+      "tau_coh_exact_ms": 74.5338881344,
+      "p1_small_eps": 0.7445062808,
+      "tau_coh_small_eps_ms": 33.6879405417,
+      "published_tau_coh_ms": 75,
+      "diff_ms": -0.4661118656
+    },
+    {
+      "row": "Higher r",
+      "M": 8,
+      "r": 0.85,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 3.6804078189,
+      "p1_exact": 0.8393144954,
+      "tau_coh_exact_ms": 18.7239860518,
+      "p1_small_eps": 1.1537571570,
+      "tau_coh_small_eps_ms": 3.9379378301,
+      "published_tau_coh_ms": 19,
+      "diff_ms": -0.2760139482
+    },
+    {
+      "row": "Narrower epsilon",
+      "M": 8,
+      "r": 0.75,
+      "epsilon_rad": 1.0471975512,
+      "lambda_attempt_s_inv": 126,
+      "alpha": 0.7,
+      "kappa": 2.3693011773,
+      "p1_exact": 0.5397524303,
+      "tau_coh_exact_ms": 162.8830463725,
+      "p1_small_eps": 0.5979336422,
+      "tau_coh_small_eps_ms": 98.6347179857,
+      "published_tau_coh_ms": 105,
+      "diff_ms": 57.8830463725
+    },
+    {
+      "row": "Faster lambda_attempt",
+      "M": 8,
+      "r": 0.75,
+      "epsilon_rad": 1.5707963268,
+      "lambda_attempt_s_inv": 189,
+      "alpha": 0.7,
+      "kappa": 2.3693011773,
+      "p1_exact": 0.7230775072,
+      "tau_coh_exact_ms": 25.9138786323,
+      "p1_small_eps": 0.8969004634,
+      "tau_coh_small_eps_ms": 9.0176085478,
+      "published_tau_coh_ms": 26,
+      "diff_ms": -0.0861213677
+    }
+  ],
+  "visual_binding_examples": {
+    "r_0_70": { "kappa": 2.0136278069, "p1": 0.6758320785, "tau_coh_ms": 54.1276691706, "published_kappa": 2.0, "published_p1": 0.68, "published_tau_coh_ms": 54.0 },
+    "r_0_80": { "kappa": 2.8712867072, "p1": 0.7766575685, "tau_coh_ms": 27.3844812692, "published_kappa": 2.9, "published_p1": 0.78, "published_tau_coh_ms": 27.0 }
+  },
+  "joint_parameter_corners": {
+    "optimistic_M6_r085_lam189": { "tau_coh_ms": 9.7679103053, "published_tau_coh_ms": 10.0 },
+    "pessimistic_M10_r065_lam63": { "tau_coh_ms": 282.6864603349, "published_tau_coh_ms": 190.0, "note": "Published text says 190 ms; exact numerical evaluation is 282.69 ms (2026 edition corrects to 282.686 ms)." }
+  },
+  "alpha_error_propagation_base": {
+    "p1_base": 0.7230775072,
+    "tau_base_ms": 38.8708179485,
+    "d_alpha": 0.1,
+    "linear_rel_err": 0.2269672023,
+    "exact_plus_rel_err": 0.2547887130,
+    "exact_minus_rel_err": 0.2030530801,
+    "published_linear_rel_err": 0.22
+  },
+  "phase_delta_occupancy": {
+    "at_p1_0_70_M8_alpha07": { "committed_frac": 0.1741728250, "precommit_frac": 0.8258271750, "published_committed_frac": 0.15 },
+    "at_p1_0_68_M8_alpha07": { "committed_frac": 0.1511101624, "precommit_frac": 0.8488898376 },
+    "at_base_r075_M8_alpha07": { "committed_frac": 0.2041765097, "precommit_frac": 0.7958234903 }
+  },
+  "physical_limits_T310K": {
+    "kBT_J": 4.280012e-21,
+    "landauer_bit_J": 2.966678e-21,
+    "tau_QSL_hbar_over_2kBT_s": 1.231973e-14,
+    "tau_QSL_pi_hbar_over_2kBT_s": 3.870357e-14,
+    "tau_QSL_h_over_kBT_s": 1.548143e-13,
+    "tau_power_landauer_s": 1.483339e-15,
+    "tau_power_bio_1e7_s": 1.483339e-8,
+    "ratio_tau_coh_39ms_over_pi_hbar_2kBT": 1.004321e12
+  },
+  "fig3_spatial_deff": {
+    "gamma_like_N50_r07": { "D_eff": 3.9169911241, "published": 3.9 },
+    "alpha_like_N500_r03": { "D_eff": 99.1689640810, "published": 99.0 },
+    "fold_change": { "value": 25.3176381920, "published": 25.0 },
+    "saturation_inv_r4": {
+      "r_0_3": { "value": 123.4567901235, "published": 123.0 },
+      "r_0_5": { "value": 16.0000000000 },
+      "r_0_7": { "value": 4.1649312786, "published": 4.2 }
+    }
+  },
+  "fig4_pharmacological_ratios": {
+    "normal_waking": { "D_eff": 5.0, "Gamma_commit": 5.5, "tau_subj": 0.9090909091 },
+    "psychedelics": { "D_eff": 8.5, "Gamma_commit": 2.0, "tau_subj": 4.2500000000, "vs_baseline": "dilation", "matches_text": true },
+    "deliriants": { "D_eff": 3.8, "Gamma_commit": 2.0, "tau_subj": 1.9000000000, "vs_baseline": "dilation", "matches_text": false, "note": "Text claims 'without time dilation', but plotted coordinates give ratio 1.90 > 0.909." },
+    "anaesthetics": { "D_eff": 1.5, "Gamma_commit": 3.5, "tau_subj": 0.4285714286, "vs_baseline": "compression", "matches_text": true },
+    "stimulants": { "D_eff": 6.0, "Gamma_commit": 9.0, "tau_subj": 0.6666666667, "vs_baseline": "compression", "matches_text": false, "note": "Text claims 'mild time expansion', but Eq. (11) and plotted coordinates give ratio 0.667 < 0.909 (compression)." }
+  }
+}
