@@ -844,6 +844,57 @@ theorem fig4_drug_quadrant_ratios :
   unfold tauSubj
   grind
 
+/-! ### Extension. Increasing the observation horizon
+
+The horizon may change the size N and common coherence r of the assembly
+being registered. This section concerns only the compound-symmetry model.
+N is a population count, not the number of independent relative constraints.
+-/
+
+/-- Exact threshold for the compound-symmetry participation ratio. -/
+theorem above_iff (N : Nat) (r B : Rat) (hN : 1 ≤ N) (lo : 0 ≤ r) (hi : r ≤ 1) :
+    B < deffCompound N r ↔ B * (r^4 * (N : Rat) + (1-r^4)) < (N : Rat) := by
+  rw [deffCompound_simplified N r hN]
+  have hd := deff_denom_pos hN lo hi
+  rw [← Rat.mul_lt_mul_right hd]
+  have eq : ((N : Rat) / (r^4 * (N : Rat) + (1-r^4))) *
+      (r^4 * (N : Rat) + (1-r^4)) = (N : Rat) := by grind
+  rw [eq]
+
+theorem necessary_for_dimension (N : Nat) (r B : Rat)
+    (hN : 1 ≤ N) (lo : 0 ≤ r) (hi : r ≤ 1) (pos : 0 < B)
+    (hit : B < deffCompound N r) : B < (N : Rat) ∧ B*r^4 < 1 := by
+  have hn : (0 : Rat) < (N : Rat) := nat_cast_pos hN
+  have lhs := (deffCompound_bounds N r hN lo hi).2
+  have h := (above_iff N r B hN lo hi).mp hit
+  have hle := (r4_bounds lo hi).2
+  have spare := Rat.mul_nonneg (show 0 ≤ B by grind) (show 0 ≤ 1-r^4 by grind)
+  refine ⟨by grind, (Rat.mul_lt_mul_right hn).mp ?_⟩
+  grind
+
+theorem sufficient_for_dimension (N : Nat) (r B : Rat)
+    (hN : 1 ≤ N) (lo : 0 ≤ r) (hi : r ≤ 1) (pos : 0 < B)
+    (many : 2*B < (N : Rat)) (weak : (2*B)*r^4 < 1) : B < deffCompound N r := by
+  apply (above_iff N r B hN lo hi).mpr
+  have hn : (0 : Rat) < (N : Rat) := nat_cast_pos hN
+  have product := (Rat.mul_lt_mul_right hn).mpr weak
+  have nonneg := Rat.mul_nonneg (show 0 ≤ B by grind) (r4_bounds lo hi).1
+  grind
+
+/-- Arbitrarily large effective dimension requires simultaneous growth of
+the population and loss of common coherence along the same windows. -/
+theorem unbounded_iff (N : Nat → Nat) (r : Nat → Rat)
+    (size : ∀ t, 1 ≤ N t) (lo : ∀ t, 0 ≤ r t) (hi : ∀ t, r t ≤ 1) :
+    (∀ B : Rat, 0 < B → ∃ t, B < deffCompound (N t) (r t)) ↔
+    (∀ B : Rat, 0 < B → ∃ t, B < (N t : Rat) ∧ B*(r t)^4 < 1) := by
+  constructor
+  · intro h B pos
+    obtain ⟨t, hit⟩ := h B pos
+    exact ⟨t, necessary_for_dimension _ _ _ (size t) (lo t) (hi t) pos hit⟩
+  · intro h B pos
+    obtain ⟨t, many, weak⟩ := h (2*B) (by grind)
+    exact ⟨t, sufficient_for_dimension _ _ _ (size t) (lo t) (hi t) pos many weak⟩
+
 end CoherenceTime
 
 #print axioms CoherenceTime.aligned_mono_eps
@@ -897,3 +948,7 @@ end CoherenceTime
 #print axioms CoherenceTime.tauSubj_anaesthetic_compresses
 #print axioms CoherenceTime.tauSubj_stimulant_compresses_at_fixed_deff
 #print axioms CoherenceTime.fig4_drug_quadrant_ratios
+#print axioms CoherenceTime.above_iff
+#print axioms CoherenceTime.necessary_for_dimension
+#print axioms CoherenceTime.sufficient_for_dimension
+#print axioms CoherenceTime.unbounded_iff

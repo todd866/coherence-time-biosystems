@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 LEAN="${LEAN:-$HOME/.elan/bin/lean}"
-FILES=(CoherenceTime.lean)
+FILES=(CoherenceTime.lean RegistrationHorizon.lean)
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
