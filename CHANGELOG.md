@@ -3,6 +3,11 @@
 The version of record is the published paper (BioSystems 263, 105755; DOI in the
 README). This repository tracks ongoing development and corrections.
 
+## 2027 working edition
+
+- Added a [six-page rewrite](2027-edition/) and an exact check of its probability table.
+- Extended the Lean model with a registration deadline, a population and covariance criterion, an additive local clock and an energy budget. The journal source and 2026 edition remain unchanged.
+
 ## 2026-06-11 — corrections
 
 - **Table 1 (sensitivity analysis), "Narrower ε = π/3" row.** The entry reads 105 ms.

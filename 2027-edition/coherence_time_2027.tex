@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\definecolor{ink}{HTML}{114E53}
+\definecolor{rust}{HTML}{993E22}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Coherence Time | When does a biological clock tick?},pdfauthor={Ian Todd}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}COHERENCE TIME\quad / \quad 2027 EDITION}
+\fancyhead[R]{\small\sffamily Ian Todd}
+\fancyfoot[L]{\small\sffamily\color{ink}Working paper\quad / \quad Biological oscillators}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\section*{\color{ink}\sffamily #1}}
+\newcommand{\lead}[1]{\textbf{\color{rust}#1}\enspace}
+\newcommand{\prooflink}[2]{\href{https://github.com/todd866/coherence-time-biosystems/blob/main/formal/#1.lean}{\texttt{\small\detokenize{#2}}}}
+\newcommand{\ct}[1]{\prooflink{CoherenceTime}{#1}}
+\newcommand{\rh}[1]{\prooflink{RegistrationHorizon}{#1}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}When does a biological clock tick?\par}
+{\large Coherence time, collective memory and the cost of coordination\par}
+Ian Todd \quad $\cdot$ \quad 2027 working edition with Lean 4 proofs
+
+\lead{Abstract} A population of oscillators can change many times before a
+downstream cell can act on their joint state. How much coordination can
+the population achieve before a deadline? In a binary model with one
+acceptable pattern, eight fresh opportunities suffice for three independent
+constraints at median reliability. Eight observations of one frozen pattern
+suffice for only one. More generally, every doubling of a dyadic window
+beyond two fresh opportunities buys exactly one further constraint. We
+derive the corresponding resource bound when each opportunity carries a
+charge. A reversible example separates this cost from the cost of holding
+a record. The resulting account gives a biological clock an internal unit,
+the addition of a durable outcome, while leaving the origin of physical
+time open.
+
+\topic{1\quad A clock inside the assembly}
+Imagine three neural populations projecting to a fourth. Two volleys
+arrive together. The third arrives when the receiving population is less
+excitable. On the next cycle a small shift brings all three volleys into
+the same receptive window. If the receiver switches state and retains
+the change, it has a way to distinguish the two cycles. Its own history
+has acquired an event. This is a proposed mechanism in the spirit of
+communication through coherence [1]. A receiver that simply sums input
+over a long interval could behave quite differently.
+
+The original paper [2] asked how long a population must wait to coordinate.
+Here we also ask what constitutes elapsed time \emph{for that population}.
+We use three counts. An opportunity is a chance to meet a joint condition.
+A registration is an outcome retained by a receiver. A sample is a reading
+taken by an investigator. Taking more samples of the same state can change
+the last count while leaving the first two unchanged.
+
+\lead{A local time from records} Consider finite binary records. Write
+$a\preceq b$ if $b$ contains $a$ as an unchanged prefix. For $a\preceq b$ define $\Delta(a,b)=|b|-|a|$. Every proper extension has positive
+length gain, and along a chain
+\[
+ \Delta(a,c)=\Delta(a,b)+\Delta(b,c).
+\]
+The records $[0]$ and $[1]$ have equal length and neither extends the
+other. Length alone cannot put all histories in order. This construction
+assumes ordered entries and retention. It gives no direction to a reversible
+microscopic law and supplies no conversion to seconds.
+
+\lead{Lean} \rh{interval}, \rh{strict_tick}, \rh{incompatible}.
+Links open the source files. The named declarations specify the scope of each proof.
+
+\newpage
+\topic{2\quad Which differences have to disappear?}
+Let $M$ modules have phases $\psi_m$ and internal coherences $r_m$.
+A common phase rotation leaves all pairwise offsets unchanged. With
+module 1 as reference, $M-1$ offsets suffice to describe the relative
+configuration. A receiver that also knows the phase of an external
+pacemaker has a different task.
+
+For a defined circular mean $\bar\psi$, let $\delta_m$ be the absolute
+wrapped angle from $\bar\psi$ to $\psi_m$. A possible detector requires
+\[
+ r_m\ge r_* \quad\text{and}\quad \delta_m\le\varepsilon/2
+ \quad\text{for every module, throughout }L\ge1\text{ samples}.
+\]
+The Lean detector takes rational deviations and coherences as inputs.
+The caller must ensure nonnegative deviations and positive dwell.
+At zero dwell the predicate holds vacuously.
+It checks the logic of the thresholds and dwell condition. Computing
+the circular mean and dealing with a vanishing mean vector belong to
+the upstream model. A longer required dwell can only remove qualifying
+starts. A run of $L+2$ aligned samples contains three qualifying starts.
+A receiver that fires once and waits for alignment to break will write
+only one record.
+
+\lead{What the receiver can use} Consider three labelled unit vectors on
+a line. The configurations $(+,+,-)$ and $(+,-,+)$ both average to
+$1/3$. A receiver attached to the first two modules sees agreement in
+one configuration and opposition in the other. Scalar coherence discards
+the identity of the aligned pair. This gives a simple way for an internal
+relationship to matter before a collective registration.
+
+\lead{How many modes participate?} In a separate covariance model,
+$N$ unit-variance components have common off-diagonal correlation $r^2$,
+with $0\le r\le1$. The participation ratio is
+\[
+ D=\frac{(\operatorname{tr}\Sigma)^2}{\operatorname{tr}(\Sigma^2)}
+   =\frac{N}{1+(N-1)r^4}.
+\]
+At $r=1$ the population has one effective mode. At $r=0$ it has $N$.
+For fixed positive $r$ the ceiling is $1/r^4$. Across a family of windows
+indexed by $j$, $D$ is unbounded exactly when every positive rational
+$B$ admits a \emph{single} window with $N_j>B$ and $B r_j^4<1$
+for rational $r_j$. For sufficiency, apply the condition at $2B$.
+A large population in one window and weak correlation in another
+do not suffice.
+
+The number of participating modes, the number of relative angles and
+the number of independent constraints imposed by a receiver can all
+differ. We now vary the last quantity alone.
+
+\lead{Lean} \ct{commit_antimono_dwell}, \ct{same_coherence_distinct_offsets},
+\ct{deffCompound_simplified}, \ct{unbounded_iff}.
+
+\newpage
+\topic{3\quad What does a longer window buy?}
+Call the number $d$ of independent binary relative constraints the
+\emph{depth} of a registration. Each constraint could specify which
+half of a cycle contains a module's relative phase. In one fresh attempt,
+each of $m=2^d$ patterns is equally likely. Exactly one triggers a
+registration. Count a word as successful from its first hit. With $n$ independent opportunities
+the fraction of length-$n$ words containing a hit is
+\[
+ H(n,d)=1-\frac{(m-1)^n}{m^n}.
+\]
+A word misses when every position uses one of the other $m-1$ patterns.
+For a frozen draw observed $n\ge1$ times the probability stays $1/m$.
+At every single visit the two mechanisms have identical pattern frequencies.
+
+\begin{center}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+Constraints & Patterns & Eight fresh draws & One draw read eight times\\
+\midrule
+1 & 2  & 0.9961 & 0.5000\\
+2 & 4  & 0.8999 & 0.2500\\
+3 & 8  & 0.6564 & 0.1250\\
+4 & 16 & 0.4033 & 0.0625\\
+5 & 32 & 0.2243 & 0.0313\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Probabilities rounded to four decimal places, with ties rounded up.
+The median criterion uses exact integers.}
+
+\lead{Exact deadline theorem} For $k\ge1$,
+\[
+       H(2^k,d)\ge\tfrac12 \quad\Longleftrightarrow\quad d\le k.
+\]
+Here is why the boundary falls exactly there. When $n\ge m$, the miss
+probability is at most $m/(m+n)\le1/2$. In the opposite direction,
+for $n>1$ the probability of at least one hit is strictly less than
+$n/m$ because multiple hits overlap in the count. Median success
+therefore requires $m<2n$. For powers of two this forces $m\le n$.
+One attempt is exceptional. It already suffices for one bit.
+
+\lead{How this relates to the original waiting law} If each independent
+constraint passes with probability $p$ and fresh trials are spaced
+$1/\lambda$ seconds apart starting one interval from now, a geometric
+waiting time has mean $1/(\lambda p^d)$. Each extra constraint multiplies
+the mean by $1/p$. This is an average over first hits. Even a deep target
+can be reached on the first attempt. Replacing $d$ by a fitted
+$\alpha(M-1)$ gives the earlier phenomenological model [2]. Its exponent
+need not be an integer or equal the covariance dimension.
+
+\lead{Lean} \rh{dyadic}, \rh{frozen_hit}, \rh{repetition_cap}, \ct{tauCoh_step_factor}.
+Lean proves integer inequalities and rational scaling. The probability
+interpretation uses the sampling assumptions above.
+
+\newpage
+\topic{4\quad Does a pattern cost energy to exist?}
+A cell may have to restore ionic gradients after repeated signalling.
+A persistent molecular configuration could store a distinction between
+signals without continual restoration. To separate those cases, specify
+which exchanges cross the boundary of the system.
+
+Write $S_j$ for usable reserves before opportunity $j$, $I_j$ for supply
+and $Q_j$ for loss from that reserve during the opportunity. Use
+nonnegative integers in a common energy unit. Suppose that
+\[
+ S_{j+1}+Q_j=S_j+I_j .
+\]
+Summing cancels every intermediate stock. If every fresh opportunity
+costs at least $q>0$, a schedule that provides all $n$ opportunities
+must satisfy
+\[
+ n q \le S_0+\sum_{j<n}I_j-S_n .
+\]
+Combine this with the strict inequality $2^d<2n$ from the preceding
+page. For $d\ge2$, offering median reliability in the binary model requires
+\[
+ \boxed{\displaystyle 2^{d-1}q < S_0+\sum_{j<n}I_j-S_n .}
+\]
+At depth three the bound excludes four attempts. Five still fall short.
+$H(5,3)=0.4871$ and $H(6,3)=0.5512$ to four places, so six suffice. This is a budget for the full window. A receiver
+that stops on success can spend less on individual trials. The bound
+does not give its expected expenditure.
+
+\lead{A control that moves forever} Let a state have a binary record
+$b$ and a binary phase $u$. Apply the update $(b,u)\mapsto(b,1-u)$.
+Every step changes the state, two steps recover it, and every iterate
+retains $b$. Assign stored energy $b$ in our units and zero supply and
+loss. The balance holds for every finite prefix. We have specified the
+energetics of a toy system. A physical implementation may require a drive
+or repairs. The example rules out inferring a running charge from
+persistence and reversible motion alone.
+
+\lead{Where thermodynamics enters} Resetting an unbiased bit without
+usable side information in the ideal isothermal Landauer setting has
+a minimum heat cost $k_{\rm B}T\ln2$ [3]. Many opportunities may pass
+without a reset. Neither the binary pattern count nor a record extension
+specifies the entropy discarded. To infer a maintenance cost in a cell,
+one must identify a loss process, show how it disrupts the relationship,
+and derive the repair demand at a stated reliability.
+
+\lead{Lean} \rh{balance}, \rh{budget}, \rh{depth_cost}, \rh{three_minimum},
+\rh{passive}, \rh{free_hold}. The charge is a hypothesis in the theorem.
+No theorem here derives a minimum power for spacetime.
+
+\newpage
+\topic{5\quad Returning to biology}
+An assembly can recruit more oscillators and still gain little flexibility
+if they move in lockstep. Conversely, many independent modes can serve
+a receiver that requires just one relative phase. The strongest biological
+claim concerns a third case. As the repertoire grows, a particular action
+may require more relationships to hold together. If the assembly explores
+them at a fixed pace, the time needed for reliable registration grows.
+A slow rhythm could give a circuit a wider integration window. Whether
+that helps depends on how much fresh coordination takes place inside it.
+
+\lead{What the simulations warrant} The archived Rust reanalysis [4]
+illustrates the sensitivity of the earlier model. In the modular
+Kuramoto network with 100 oscillators the saved coupling between modules
+was $0.08$, whereas the article described $0.15$. At $0.08$ the
+independent implementation fitted the exponent multiplier $\hat\alpha=0.560$ with 20 trials
+per setting and $0.899$ with 100. The fits used seven and six usable
+points respectively. A median can be censored when too few trials
+reach the target. The estimates therefore change with which depths
+contribute to the fit. The high-coherence group in a separate simulation
+had a waiting-time coefficient of variation of $0.360$, well below
+the exponential benchmark of one. Independent attempts need justification.
+
+In the neural example $r$ measures inter-module coherence. The example illustrates the importance of the
+acceptance window. At $M=8$, $r=0.75$, $\alpha=0.7$ and
+$\lambda=126\,\mathrm{s}^{-1}$, numerical integration of the fitted
+phase density gives a mean of 38.87 ms for $\varepsilon=\pi/2$
+and 162.88 ms for $\pi/3$. The latter replaces the 105 ms in Table 1 of [2] [4].
+These are model calculations. They provide no measurement of an
+individual's experience of time.
+
+\lead{A discriminating comparison} Compare two input trains with equal
+cycle counts and matched single-cycle distributions of labelled phase
+offsets. In one condition repeat a pattern within each trial. In the other
+redraw it each cycle. Match overall input strength, use a one-cycle
+detector and score the first durable response by the eighth cycle.
+At depth three the ideal predictions are 0.125 and 0.656. A receiver
+integrating total input alone could give equal responses. Internal
+adaptation could also produce differences, so the receiver's recovery
+and the phase pattern at its inputs must be checked independently.
+For a longer dwell, repetition can help by sustaining a qualifying
+pattern. The direction of the effect then needs a new calculation.
+
+\lead{The open question} Can the same dynamics that create a collective
+pattern also determine when a receiver preserves it? In this model the
+receiver and its acceptance rule are supplied. Deriving them would
+explain how a population acquires its own clock.
+
+\newpage
+\topic{Proof guide and sources}
+\raggedright
+The Lean development uses natural numbers, rational arithmetic and
+finite lists. The names below locate the boundary between each formal
+statement and its physical interpretation. They refer to the files in
+the \texttt{formal/} directory of the accompanying repository [4].
+
+\lead{CoherenceTime.lean} The predicate \ct{CommitAt} checks every
+sample in a forward dwell window. A receiver can certify onset only once the window ends.
+
+ \ct{pairwise_offset_shift_invariant}
+checks ordinary differences under a common shift.
+\ct{same_coherence_distinct_offsets} gives the labelled example.
+\ct{tauCoh_strict_mono_k} proves monotonicity for an integer exponent
+and positive rational inputs with $p<1$. The probabilistic waiting
+model and the fractional fits are separate. \ct{unbounded_iff}
+quantifies over a family of rational covariance parameters.
+
+\lead{RegistrationHorizon.lean} The predicate \rh{Median} is the
+integer inequality $2(m-1)^n\le m^n$. The bounds \rh{necessary} and
+\rh{sufficient} yield the dyadic result. \rh{depth_cost} combines
+the necessary bound with a finite resource balance. The same $n$ counts
+draws and charged opportunities. The record model does not prescribe
+how many opportunities occur between writes. The counterexample
+\rh{free_hold} tracks a label over every iterate. The prefix model
+\rh{Extends} takes the existence of a durable sequence as an assumption.
+No theorem identifies its entries with spikes or proves that the
+underlying motion creates an irreversible arrow of time.
+
+\lead{Reproduction} With Lean 4.36.0 and Python 3, run these commands
+from the repository root.
+\begin{verbatim}
+bash formal/verify.sh
+python3 2027-edition/check_examples.py
+\end{verbatim}
+The second command enumerates short words and computes the table
+on page 3. The archived numerical results on page 5 are documented
+separately in \texttt{FORMAL.md}.
+
+\small
+[1] P. Fries (2015). \href{https://doi.org/10.1016/j.neuron.2015.09.034}{Rhythms for cognition. Communication through coherence.}
+\emph{Neuron} 88, 220--235.
+
+[2] I. Todd (2026). \href{https://doi.org/10.1016/j.biosystems.2026.105755}{Coherence time in biological oscillator assemblies bounds the rate of state registration.}
+\emph{BioSystems} 263, 105755. Version of record.
+
+[3] R. Landauer (1961). \href{https://doi.org/10.1147/rd.53.0183}{Irreversibility and heat generation in the computing process.}
+\emph{IBM Journal of Research and Development} 5, 183--191.
+
+[4] I. Todd. \href{https://github.com/todd866/coherence-time-biosystems}{Coherence Time repository}.
+See \texttt{results/} for the analytical tables, topology sweeps and conditional waiting times.
+
+\textit{Edition note.} This working paper revisits [2]. AI tools assisted
+with drafting, formalisation, numerical checks and review. The 2026
+journal article remains the version of record.
+\end{document}

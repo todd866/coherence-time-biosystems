@@ -117,3 +117,142 @@ end RegistrationHorizon
 #print axioms RegistrationHorizon.eventually_fits
 #print axioms RegistrationHorizon.no_finite_window
 #print axioms RegistrationHorizon.repetition_cap
+
+/-! Resource accounting for the 2027 edition. Index j counts opportunities.
+All amounts use the same arbitrary discrete energy unit. -/
+namespace RegistrationHorizon
+
+def total (a : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => total a n + a n
+
+/-- Balance through any finite prefix, with no assumption of steady power. -/
+theorem balance (stock supply loss : Nat → Nat)
+    (step : ∀ j, stock (j+1) + loss j = stock j + supply j) (n : Nat) :
+    stock n + total loss n = stock 0 + total supply n := by
+  induction n with
+  | zero => simp [total]
+  | succ n ih =>
+    simp only [total]
+    have := step n
+    omega
+
+/-- A lower charge per opportunity is a separate physical premise. -/
+theorem budget (stock supply loss : Nat → Nat) (q n : Nat)
+    (step : ∀ j, stock (j+1) + loss j = stock j + supply j)
+    (charge : ∀ j, j < n → q ≤ loss j) :
+    stock n + n*q ≤ stock 0 + total supply n := by
+  rw [← balance stock supply loss step n]
+  apply Nat.add_le_add_left
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.succ_mul, total]
+    exact Nat.add_le_add (ih (fun j hj => charge j (by omega))) (charge n (by omega))
+
+/-- For depth at least two, median success forces a strict expenditure bound.
+The proof does not assume that the attempt count is dyadic. -/
+theorem depth_cost (stock supply loss : Nat → Nat) {q n d : Nat}
+    (step : ∀ j, stock (j+1) + loss j = stock j + supply j)
+    (charge : ∀ j, j < n → q ≤ loss j) (pos : 0 < q)
+    (deep : 2 ≤ d) (hit : Fits n d) :
+    2^d*q + 2*stock n < 2*(stock 0 + total supply n) := by
+  have hn : 1 < n := by
+    apply Classical.byContradiction
+    intro h
+    have cases : n = 0 ∨ n = 1 := by omega
+    rcases cases with rfl | rfl
+    · simp [Fits, Median] at hit
+    · have := (one_attempt d).mp hit
+      omega
+  have h := Nat.mul_lt_mul_of_pos_right
+    (necessary (m := 2^d) hn (Nat.pow_pos (by decide)) hit) pos
+  rw [Nat.mul_assoc] at h
+  have := budget stock supply loss q n step charge
+  omega
+
+/-- A reversible two-phase motion carrying a persistent binary label. -/
+def turn (x : Bool × Bool) : Bool × Bool := (x.1, !x.2)
+
+theorem passive (x : Bool × Bool) :
+    turn (turn x) = x ∧ turn x ≠ x ∧ (turn x).1 = x.1 := by
+  rcases x with ⟨b, t⟩
+  cases t <;> simp [turn]
+
+def orbit (x : Bool × Bool) : Nat → Bool × Bool
+  | 0 => x
+  | n+1 => turn (orbit x n)
+
+/-- Assign one stored unit to a true label, zero to false. -/
+def stored (x : Bool × Bool) : Nat := if x.1 then 1 else 0
+
+theorem free_hold (x : Bool × Bool) (n : Nat) :
+    (orbit x n).1 = x.1 ∧ orbit x (n+1) ≠ orbit x n ∧
+    stored (orbit x n) + total (fun _ => 0) n = stored x := by
+  refine ⟨?_, (passive (orbit x n)).2.1, ?_⟩
+  · induction n with
+    | zero => rfl
+    | succ n ih => exact ih
+  · induction n with
+    | zero => rfl
+    | succ n ih => exact ih
+
+end RegistrationHorizon
+
+#print axioms RegistrationHorizon.balance
+#print axioms RegistrationHorizon.budget
+#print axioms RegistrationHorizon.depth_cost
+#print axioms RegistrationHorizon.passive
+#print axioms RegistrationHorizon.free_hold
+
+/-! A record orders compatible histories without assigning them a duration. -/
+namespace RegistrationHorizon
+
+/-- Each position holds a durable outcome. Extension keeps the entire prefix. -/
+def Extends (a b : List Bool) : Prop := ∃ suffix, b = a ++ suffix
+
+theorem interval {a b c : List Bool} (ab : Extends a b) (bc : Extends b c) :
+    Extends a c ∧ c.length - a.length =
+      (b.length - a.length) + (c.length - b.length) := by
+  obtain ⟨x, rfl⟩ := ab
+  obtain ⟨y, rfl⟩ := bc
+  exact ⟨⟨x ++ y, List.append_assoc a x y⟩, by simp only [List.length_append]; omega⟩
+
+theorem strict_tick {a b : List Bool} (ab : Extends a b) (ne : a ≠ b) :
+    a.length < b.length := by
+  obtain ⟨x, rfl⟩ := ab
+  cases x with
+  | nil => simp at ne
+  | cons => simp
+
+theorem incompatible : ¬ Extends [true] [false] ∧ ¬ Extends [false] [true] := by
+  simp [Extends]
+
+end RegistrationHorizon
+
+#print axioms RegistrationHorizon.interval
+#print axioms RegistrationHorizon.strict_tick
+#print axioms RegistrationHorizon.incompatible
+
+namespace RegistrationHorizon
+
+/-- The coarse necessary bound n > 4 leaves the case n = 5 undecided. -/
+theorem three_minimum : Fits 6 3 ∧ ∀ n, n < 6 → ¬ Fits n 3 := by
+  constructor
+  · unfold Fits Median
+    decide
+  · intro n hn
+    have cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 := by omega
+    rcases cases with rfl | rfl | rfl | rfl | rfl | rfl <;> unfold Fits Median <;> decide
+
+/-- Visiting the same pattern n times hits exactly when the draw was a hit
+and there was at least one visit. This is pointwise, before assigning a law. -/
+theorem frozen_hit {α : Type} (x target : α) (n : Nat) :
+    target ∈ List.replicate n x ↔ 0 < n ∧ x = target := by
+  rw [List.mem_replicate]
+  simp [Nat.pos_iff_ne_zero, eq_comm]
+
+end RegistrationHorizon
+
+#print axioms RegistrationHorizon.three_minimum
+#print axioms RegistrationHorizon.frozen_hit
