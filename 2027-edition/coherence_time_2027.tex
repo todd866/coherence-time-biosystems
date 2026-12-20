@@ -25,8 +25,8 @@ Ian Todd \quad $\cdot$ \quad 2027 working edition with Lean 4 proofs
 \lead{Abstract} A population of oscillators can change many times before a
 downstream cell can act on their joint state. How much coordination can
 the population achieve before a deadline? In a binary model with one
-acceptable pattern, eight fresh opportunities suffice for three independent
-constraints at median reliability. Eight observations of one frozen pattern
+acceptable pattern, three independent constraints require at least six
+fresh opportunities for a 50\% chance of success. Even eight observations of one frozen pattern
 suffice for only one. More generally, every doubling of a dyadic window
 beyond two fresh opportunities buys exactly one further constraint. We
 derive the corresponding resource bound when each opportunity carries a
@@ -98,17 +98,17 @@ the identity of the aligned pair. This gives a simple way for an internal
 relationship to matter before a collective registration.
 
 \lead{How many modes participate?} In a separate covariance model,
-$N$ unit-variance components have common off-diagonal correlation $r^2$,
-with $0\le r\le1$. The participation ratio is
+$N$ unit-variance components have common off-diagonal correlation $c^2$,
+with $0\le c\le1$. The participation ratio is
 \[
  D=\frac{(\operatorname{tr}\Sigma)^2}{\operatorname{tr}(\Sigma^2)}
-   =\frac{N}{1+(N-1)r^4}.
+   =\frac{N}{1+(N-1)c^4}.
 \]
-At $r=1$ the population has one effective mode. At $r=0$ it has $N$.
-For fixed positive $r$ the ceiling is $1/r^4$. Across a family of windows
+At $c=1$ the population has one effective mode. At $c=0$ it has $N$.
+For fixed positive $c$ the ceiling is $1/c^4$. Across a family of windows
 indexed by $j$, $D$ is unbounded exactly when every positive rational
-$B$ admits a \emph{single} window with $N_j>B$ and $B r_j^4<1$
-for rational $r_j$. For sufficiency, apply the condition at $2B$.
+$B$ admits a \emph{single} window with $N_j>B$ and $B c_j^4<1$
+for rational $c_j$. For sufficiency, apply the condition at $2B$.
 A large population in one window and weak correlation in another
 do not suffice.
 
@@ -222,7 +222,7 @@ and derive the repair demand at a stated reliability.
 
 \lead{Lean} \rh{balance}, \rh{budget}, \rh{depth_cost}, \rh{three_minimum},
 \rh{passive}, \rh{free_hold}. The charge is a hypothesis in the theorem.
-No theorem here derives a minimum power for spacetime.
+A charge per attempt becomes a power only after specifying a pace of attempts.
 
 \newpage
 \topic{5\quad Returning to biology}
@@ -251,7 +251,7 @@ In the neural example $r$ measures inter-module coherence. The example illustrat
 acceptance window. At $M=8$, $r=0.75$, $\alpha=0.7$ and
 $\lambda=126\,\mathrm{s}^{-1}$, numerical integration of the fitted
 phase density gives a mean of 38.87 ms for $\varepsilon=\pi/2$
-and 162.88 ms for $\pi/3$. The latter replaces the 105 ms in Table 1 of [2] [4].
+and 162.88 ms for $\pi/3$. The original Table 1 gave 105 ms [2]. The full integral gives the revised value [4].
 These are model calculations. They provide no measurement of an
 individual's experience of time.
 
