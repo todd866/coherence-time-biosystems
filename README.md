@@ -2,6 +2,8 @@
 
 **[Read the 2027 working edition · PDF](2027-edition/coherence_time_2027.pdf)** · [Proof guide and reproduction](2027-edition/) · [2026 edition](2026-edition/) · [Journal article](https://doi.org/10.1016/j.biosystems.2026.105755)
 
+**Work in progress:** what this line of work is growing into is in the [Workshop](https://github.com/todd866/workshop).
+
 When does a biological clock tick? Three populations can keep oscillating while a fourth waits for the right relationship between them. The new edition asks how many relationships a receiver can use by a deadline and what it costs to keep trying.
 
 At three independent binary constraints, eight fresh opportunities give a **65.6%** chance of a hit. Reading one frozen draw eight times gives **12.5%**. Every individual reading has the same distribution in both cases. The difference comes from how the population changes between readings.
